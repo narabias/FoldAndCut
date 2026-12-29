@@ -30,10 +30,16 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lean --version
       - name: Fetch Mathlib cache
+        shell: bash
         run: |
-          mapfile -t roots < <(git grep -h '^import Mathlib\.' -- 'WeakFold/*.lean' | cut -d' ' -f2 | sort -u)
+          # Mathlib 4.8 reads extra cache roots as source paths before resolving imports.
+          mapfile -t roots < <(git grep -h '^import Mathlib\.' -- 'WeakFold/*.lean' | awk '{gsub(/\./, "/", $2); print $2 ".lean"}' | sort -u)
           test "${#roots[@]}" -gt 0
-          lake exe cache get "${roots[@]}"
+          for root in "${roots[@]}"; do printf '%s\n' "$root"; done
+          lake exe cache get "${roots[@]}" 2>&1 | tee "$RUNNER_TEMP/cache.log" || {
+            tail -n 4 "$RUNNER_TEMP/cache.log" | cut -c1-200 | sed 's/^/::error::/'
+            exit 1
+          }
       - name: Compile all proof modules
         run: lake build
       - name: Check public statements
