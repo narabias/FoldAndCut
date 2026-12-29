@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the version of the FoldAndCut software you used."
 title: "FoldAndCut — Lean 4 formalization of weak fold-and-cut in arbitrary dimensions"
 type: software
+version: "1.0.0"
 authors:
   - name: "narabias"
     website: "https://github.com/narabias"

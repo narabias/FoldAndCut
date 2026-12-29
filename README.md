@@ -68,3 +68,7 @@ To review the result, start with the quantifiers in [`fold_cut_explicit`](WeakFo
 ## Citation and licensing
 
 Use [CITATION.cff](CITATION.cff) to cite the software and identify the tag or commit you checked. The Lean code, scripts and build configuration are licensed under [Apache-2.0](LICENSE). The [manuscript, LaTeX source and figures](paper/README.md#rights) are excluded from that license.
+
+## Releases
+
+Each [GitHub release](https://github.com/narabias/FoldAndCut/releases) includes a standalone Lean archive with a SHA-256 checksum. To publish a version, maintainers add the matching `releases/vX.Y.Z.md` notes, update the software version in `CITATION.cff`, and push that version tag. The workflow publishes only after verification succeeds for the tag.

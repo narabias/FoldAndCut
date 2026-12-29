@@ -12,6 +12,8 @@ jobs:
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
+    outputs:
+      release: ${{ steps.notes.outputs.release }}
     steps:
       - uses: actions/checkout@v5
         with:
@@ -51,3 +53,38 @@ jobs:
         shell: bash
       - name: Replay declarations in the Lean kernel
         run: lake env lean --run audit/Replay.lean
+      - name: Look for release notes matching a version tag
+        id: notes
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && -f "releases/$GITHUB_REF_NAME.md" ]]; then
+            echo "release=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  release:
+    needs: verify
+    if: github.event_name == 'push' && github.ref_type == 'tag' && needs.verify.outputs.release == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Package the verified proof separately from the manuscript
+        run: |
+          name="FoldAndCut-Lean-$GITHUB_REF_NAME"
+          git archive --format=zip --prefix="$name/" -o "$name.zip" HEAD -- \
+            .gitattributes .gitignore WeakFold WeakFold.lean audit ProofGuide.md \
+            Verify.ps1 lakefile.lean lake-manifest.json lean-toolchain verification.txt \
+            LICENSE CITATION.cff
+          sha256sum "$name.zip" > SHA256SUMS
+      - name: Publish the tagged GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag \
+            --title "FoldAndCut $GITHUB_REF_NAME" --notes-file "releases/$GITHUB_REF_NAME.md" \
+            "FoldAndCut-Lean-$GITHUB_REF_NAME.zip" SHA256SUMS

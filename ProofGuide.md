@@ -1,6 +1,22 @@
 # Proof guide
 
-The common namespace is `WeakFold.Euclid`. The [paper](paper/weak-fold-and-cut.pdf) uses face dimensions, whereas a Lean level is indexed by an upper bound on the number of vertices. Thus a face of dimension $j$ enters at level $j+1$. Coordinate indices start at zero in both.
+The common namespace is `WeakFold.Euclid`. The [manuscript](https://github.com/narabias/FoldAndCut/tree/main/paper) uses face dimensions, whereas a Lean level is indexed by an upper bound on the number of vertices. Thus a face of dimension $j$ enters at level $j+1$. Coordinate indices start at zero in both.
+
+## Checking the standalone Lean archive
+
+Install Git and [Elan](https://github.com/leanprover/elan) and run the following commands from the directory containing `lean-toolchain`.
+
+```sh
+lake exe cache get
+lake build
+lake env lean audit/Statements.lean
+lake env lean audit/Review.lean
+lake env lean --run audit/Replay.lean
+```
+
+The [supplementary checks](audit/Review.lean) restate the preimages as set equalities and verify the extension criterion for finite unions of polytopes. The final replay checks the 38 library modules against the Lean kernel with the Mathlib dependencies loaded. OpenAI Codex contributed to the mathematical construction, formalization, exposition and checks.
+
+## From the paper to the code
 
 | Paper | Key declarations |
 | --- | --- |
