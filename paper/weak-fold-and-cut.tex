@@ -1,0 +1,934 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=29mm,top=27mm,bottom=29mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx,booktabs,xcolor}
+\definecolor{ink}{RGB}{22,63,84}
+\definecolor{link}{RGB}{0,88,104}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdftitle={Weak fold-and-cut in arbitrary dimensions},pdfauthor={}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\NN}{\mathbb R_{\geq 0}}
+\newcommand{\K}{|K|}
+\newcommand{\rel}{\operatorname{relint}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\car}{\operatorname{car}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\pagestyle{myheadings}
+\markright{\small\scshape Weak fold-and-cut in arbitrary dimensions}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{ink} Weak fold-and-cut in arbitrary dimensions\par}
+\vspace{5pt}
+{\large Exact coordinate zero sets for simplicial skeleta\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+Let \(K\) be a finite geometric simplicial complex of dimension less than
+\(n\) in \(\R^n\). We construct a continuous piecewise isometry of
+\(\R^n\) into its closed positive orthant for which the zero set of
+coordinate \(i\) is exactly the original \(i\)-skeleton, for all
+\(0\le i<n\) simultaneously. Finitely many closed polyhedra suffice on
+the entire unbounded domain. The sign of the last coordinate can instead
+be prescribed independently on each component of the complement.
+We characterize when short, piecewise rigid data admit an extension without new coordinate zeros.
+We then construct compatible normal maps in descending order of face
+dimension and fill the faces in ascending order, preserving a
+neighborhood of each old boundary. The main theorem and its signed
+variant have been formalized in Lean 4. The folding model allows overlap
+and imposes no layer order or motion.
+\end{abstract}
+
+\section{Introduction and statements}\label{sec:intro}
+
+In the planar fold-and-cut problem a drawing of straight segments is to
+be recovered by pulling a single cut back through a folded sheet
+\cite{bern}. Demaine and O'Rourke \cite[\S5]{survey} ask about
+higher-dimensional analogues, including simultaneous alignment of faces
+of different dimensions. See also \cite[Ch.~26]{book}.
+We study the metric version in which distinct layers may coincide
+without any ordering requirement. In this model we prescribe the complete
+inverse images of a nested family of coordinate subspaces under one map.
+The input may be nonconvex, disconnected or nonpure.
+
+A \emph{weak fold} is a continuous map \(F:\R^n\to\R^n\) admitting a
+finite cover of \(\R^n\) by closed convex polyhedra on each of which
+\(F\) agrees with an affine Euclidean isometry. Reflections are allowed.
+A polyhedron is an intersection of finitely many closed affine half-spaces,
+possibly unbounded. A common arrangement refines any such cover into a
+polyhedral subdivision. Subdividing a segment at the changes of piece
+shows that every weak fold is \emph{short}, meaning \(1\)-Lipschitz for
+ambient Euclidean distance.
+
+For the metric notion of folding see also Lawrence and Spingarn
+\cite{ls}. We require finitely many pieces globally.
+
+Write \(K\) for a finite geometric simplicial complex in \(\R^n\),
+\(\K\) for its support, and \(K_i=\bigcup_{\dim s\le i}s\) for the
+support of its original \(i\)-skeleton. Faces are nonempty and closed.
+We use coordinates numbered \(0,\ldots,n-1\). Put
+\(E_i=\R^i\times\{0\}^{n-i}\).
+
+\begin{theorem}[Simultaneous zero sets]\label{thm:main}
+Suppose that each face of \(K\) has at most \(n\) vertices.
+There is a weak fold \(F:\R^n\to\R^n\) with \(F(\R^n)\subseteq\NN^n\) and
+\begin{equation}\label{eq:main}
+                 F_i(x)=0\quad\Longleftrightarrow\quad x\in K_i
+                 \qquad(0\le i<n).
+\end{equation}
+Consequently \(F^{-1}(E_i)=K_i\) for \(0\le i<n\). On the relative interior of a
+\(j\)-face precisely the first \(j\) coordinates are positive, and
+outside \(\K\) all coordinates are positive.
+\end{theorem}
+
+For \(n\ge1\), the preimage of the hyperplane \(E_{n-1}\) is exactly
+\(\K\). In particular, taking the boundary complex of a tetrahedron
+recovers its four vertices, its six closed edges and its whole boundary
+as three individual coordinate zero sets. Inserting auxiliary fold lines
+does not add edges to the prescribed \(K_1\).
+The strict dimension bound is necessary for the hyperplane conclusion.
+A finite union of inverse images of a hyperplane under rigid motions has
+empty interior.
+
+\begin{corollary}[Prescribed sides]\label{cor:sides}
+For \(n\ge1\) assign a sign to each connected component of
+\(\R^n\setminus\K\). There is a weak fold satisfying \eqref{eq:main}
+whose last coordinate has the assigned sign off \(\K\), with all other
+coordinates nonnegative.
+\end{corollary}
+
+\paragraph{Comparison with folding results.}
+For a convex polyhedron in a bounded region of \(d\)-space,
+Abel et al.\ \cite[Thm.~6]{abel} provide a continuous folding through
+\((d+1)\)-space that separates the interior and exterior across a
+hyperplane. Our signed result permits general finite simplicial inputs
+and concerns only the final map. Flattening a polyhedral surface alone
+is a different problem. For instance, Abel et al.\ \cite{countable}
+continuously flatten polyhedral two-manifolds in three-space with
+countably many creases. Such a surface map need not specify the images
+of ambient points. In the plane, Asao et al.\ \cite{punch} prescribe
+the exact preimage of a point. Here one map realizes both the vertex
+set as a point preimage and the entire graph as a line preimage.
+
+\paragraph{What the coordinate formulation adds.}
+At the level of existence, the simultaneous identities
+\(F^{-1}(E_i)=K_i\) for \(0\le i<n\) already suffice for
+\eqref{eq:main} after a postcomposition. First take absolute values.
+For \(i=n-2,\ldots,0\) in that order, fold the current pair
+\((a,b)\) of coordinates \(i,i+1\) across \(b=2a\) when \(b>2a\).
+The reflected pair is \(\bigl((4b-3a)/5,(4a+3b)/5\bigr)\).
+The second entry keeps its zero set, and the first entry vanishes
+exactly when both inputs vanish. Thus the final entry at index \(i\)
+vanishes exactly when the original tail starting at \(i\) was zero.
+Each operation is a weak fold, and compositions admit finite covers
+by intersecting pieces with affine preimages of pieces.
+Our construction below enforces the coordinate identities directly.
+
+\paragraph{Relation to extension theorems.}
+The finite-data extension method of Brehm \cite{brehm} and
+Akopyan and Tarasov \cite{ak} produces piecewise isometries realizing
+prescribed short data. For background on polyhedral folding and the
+distinction between intrinsic distances and ambient distances see
+Petrunin and Yashinski \cite{py}. Our application has two additional
+requirements. A coordinate vanishing at a prescribed point must acquire
+no unintended zeros during extension. Also, when two points on different
+faces retain their ambient distance, the segment between them may
+constrain every subsequent extension. We arrange that such a pair
+always lies in comparable faces. The comparisons throughout the proof
+use straight chords, even for points on different branches.
+
+\paragraph{Proof strategy.}
+Section~\ref{sec:ext} gives an exact zero-set criterion and a homogeneous
+version obtained by taking the germ at the origin. Section~\ref{sec:collar}
+explains how to pass from local formulas to a short collar and how to
+compress a map without disturbing its normal part. Section~\ref{sec:normal}
+describes the common geometry of the two inductions.
+Section~\ref{sec:fan} constructs normal data by descending the face poset,
+using an ascending induction inside each normal fan. Section~\ref{sec:finish}
+then assembles the original complex. These arguments concern the final
+piecewise isometry only. They provide neither an ordering of coincident
+layers nor a path of physical folds.
+
+\section{Extension with exact zero sets}\label{sec:ext}
+
+For a short map \(g\) on \(A\), call \(x,y\in A\) a \emph{tight pair}
+if \(\norm{g(x)-g(y)}=\norm{x-y}\). If the segment is in the domain,
+equality in the triangle inequality forces
+\begin{equation}\label{eq:rigid}
+  g((1-t)x+ty)=(1-t)g(x)+tg(y)\qquad(0\le t\le1).
+\end{equation}
+We often work with a finite family of rigid motions from which a map
+selects a value at each point. We call this a \emph{finite selection}.
+A distance-preserving map on any subset of \(\R^m\) extends to a rigid
+motion of \(\R^m\). Indeed, after translating one point and its image
+to zero, polarization gives identical Gram matrices. Extend the resulting
+linear isometry of the spans by orthonormal bases. The empty subset
+causes no restriction.
+
+\begin{lemma}[Comparison cells]\label{lem:cells}
+A continuous finite selection on a convex polyhedron agrees with a
+single rigid motion on each member of a finite closed polyhedral cover.
+For a polytope the members may be taken to be polytopes.
+\end{lemma}
+\begin{proof}
+For the candidate motions \(L_a\) cut by the affine equations
+\((L_a)_i=(L_b)_i\) for all \(a,b,i\), ignoring identities.
+In the relative interior of each cell the equivalence relation
+\(a\sim b\) defined by equality of values is constant. The preimages
+of the distinct choices there form a finite disjoint closed cover in the
+relative topology. Each member is also open, so connectedness permits
+just one choice. Continuity gives the same formula on the closure.
+\end{proof}
+
+\begin{theorem}[Exact extension]\label{thm:ext}
+Let \(A\subset\R^m\) be a finite union of compact convex polytopes.
+Let \(g:A\to\NN^m\) be short and a finite selection. Set
+\(Z_i=\{x\in A:g_i(x)=0\}\). There is a weak fold
+\(G:\R^m\to\NN^m\) extending \(g\) with \(G_i^{-1}(0)=Z_i\) for every
+\(i\) if and only if
+\begin{equation}\label{eq:cz}
+  x,y\in Z_i\ \text{and }x,y\ \text{tight}
+           \quad\Longrightarrow\quad [x,y]\subseteq Z_i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Necessity follows by applying \eqref{eq:rigid} to \(G\).
+For sufficiency, use Lemma~\ref{lem:cells} on each polytope.
+Take all vertices of the resulting pieces as anchors. A short map
+matching their images agrees with \(g\) on each piece, by applying
+\eqref{eq:rigid} successively to convex combinations. The case \(m=0\)
+is immediate.
+
+We use the one-point extension method of \cite{brehm,ak} with
+an initialization and an invariant adapted to the zero sets.
+Start with the strictly positive weak fold
+\[
+       G_i(x)=1+\bigl||x_i|-M\bigr|,
+       \qquad M>1+\max_{a,i}\bigl(|a_i|+|g_i(a)|\bigr)
+\]
+where \(a\) runs over anchors. With no anchors take \(M=2\).
+Maintain the following invariant, which includes the value of the
+\emph{whole} map at a coordinate zero:
+\begin{equation}\label{eq:inv}
+       G_i(x)=0\quad\Longrightarrow\quad x\in Z_i\ \text{and}\ G(x)=g(x).
+\end{equation}
+
+Process an unmatched anchor \(a\) with image \(b=g(a)\). Write
+\[
+          \Omega=\{x:\norm{x-a}<\norm{G(x)-b}\}.
+\]
+This open set contains \(a\) and no matched anchor. It is bounded.
+For the initial map, in the range \(|x_i|>M\) the difference
+\((G_i(x)-b_i)^2-(x_i-a_i)^2\) is at most
+\(-2(M-1-|b_i|-|a_i|)|x_i|+O(1)\), and on the remaining interval
+it is bounded. Summing gives a limit of \(-\infty\) at infinity.
+Earlier updates change the initial map only on bounded sets.
+
+On any unit ray from \(a\) the function
+\(r\mapsto\norm{G(a+ru)-b}-r\) is nonincreasing by shortness.
+The ray first exits at some \(y\in\partial\Omega\). Send the segment
+\([a,y]\) linearly onto \([b,G(y)]\), leaving \(G\) unchanged off
+\(\Omega\). To verify the construction even on tangential rays,
+let \(y'\) be any boundary point farther out on that ray. The
+equalities of the two radial distances and shortness on \([y,y']\)
+force \(b,G(y),G(y')\) to be aligned in that order. The same argument
+applies to every intervening radius, since the difference function is
+then zero. Thus coning to any boundary point gives the prescribed value.
+
+On each old cell the difference of squared distances is affine.
+Refine by the defining hyperplanes of the old cells and the zero
+hyperplanes of the nonconstant affine differences. On each relatively
+open arrangement cell the sign is constant, including the case
+of an identically zero difference. Thus \(\Omega\) is a union of
+relatively open cells. Its boundary is the union of the closures
+of cells outside \(\Omega\) incident to cells in \(\Omega\).
+These closures are bounded since \(\Omega\) is bounded, and each is
+a polytope on which \(G\) is rigid. Each such polytope and the apex \(a\) have
+all mutual distances preserved by the assigned images. One rigid motion
+therefore realizes the interpolation on the whole convex hull with
+\(a\). These closed pyramids and the closures of the unchanged
+exterior cells form a
+finite closed polyhedral cover, with agreeing formulas. Hence the
+updated map is continuous, short and nonnegative.
+
+At an interior point of a coned segment, a coordinate can vanish only
+when \(b_i=G_i(y)=0\). By \eqref{eq:inv}, \(y\in Z_i\) and \(G(y)=g(y)\).
+The boundary equality makes \(a,y\) tight for \(g\). Now \eqref{eq:cz}
+puts the whole segment in \(Z_i\), and \eqref{eq:rigid} identifies
+the full interpolated value with \(g\). At the apex the invariant holds
+directly. This proves \eqref{eq:inv} inductively. After the last anchor
+the map agrees with \(g\) everywhere on \(A\), giving both inclusions
+of each asserted zero set.
+\end{proof}
+
+\begin{example}
+In \(\R^2\) prescribe \(g(0,0)=(0,0)\) and \(g(1,0)=(1,0)\)
+on just two points. The data are short and admit an isometric extension,
+yet every short extension makes the second coordinate zero on the entire
+joining segment. Replacing the second image by \((1/2,0)\) makes the
+pair strictly short. Theorem~\ref{thm:ext} now allows exactly the two
+prescribed zeros of the second coordinate.
+\end{example}
+
+\begin{corollary}[Homogeneous extension]\label{cor:radial}
+Under the sufficient hypotheses of Theorem~\ref{thm:ext}, suppose
+\(0\in A\) and \(\norm{g(x)}=\norm{x}\) on \(A\).
+There is a norm-preserving, positively homogeneous weak fold
+\(H:\R^m\to\NN^m\) agreeing with \(g\) on \(A\) and satisfying
+\[
+       H_i(x)=0\quad\Longleftrightarrow\quad
+          rx\in Z_i\ \text{for some }r>0 .
+\]
+\end{corollary}
+\begin{proof}
+Take the preceding extension \(G\). It fixes zero. A small ball at zero
+meets only closed pieces containing zero, on which the motions are
+linear orthogonal maps. For each \(x\), \(G(tx)/t\) is constant for
+all sufficiently small \(t>0\), since the relevant pieces are convex
+and contain zero. Define \(H(x)\) by this value. Taking a common small
+\(t\) for two points proves shortness. The map is homogeneous, preserves
+norm and selects from finitely many orthogonal maps. Apply
+Lemma~\ref{lem:cells}. For \(x\in A\) the pair \(0,x\) is tight for
+\(G\), whence \(H(x)=G(x)\). A zero of \(H_i\) gives a zero of \(G_i\)
+at a positive multiple of \(x\), and the converse follows by
+homogeneity and agreement.
+\end{proof}
+
+
+\section{Short collars and compression}\label{sec:collar}
+
+A map on a closed face usually cannot be extended with prescribed
+normal behavior by fixing only its boundary values. We will keep a
+relative neighborhood of that boundary. The following two lemmas
+separate the choice of a function on this neighborhood from the
+distance estimate it must satisfy.
+
+\begin{lemma}[Representatives of local formulas]\label{lem:germs}
+Let \(B\subset D\subset\R^m\), with \(B\) compact. For each \(p\in B\)
+let \(g_p\) be defined near \(p\) in \(D\). Assume that for every
+\(p\) and all sufficiently near \(q\in B\), the formulas \(g_p,g_q\)
+agree on some neighborhood of \(q\) in \(D\). There is a single
+function \(g\) near \(B\) in \(D\) agreeing with \(g_p\) near every
+\(p\in B\).
+\end{lemma}
+\begin{proof}
+Choose at each \(p\) a closed ball on which the hypothesis holds
+for every \(q\in B\) in the ball and the formula is defined on its
+intersection with \(D\). Retain finitely many whose interiors cover
+\(B\). At each covered point of \(D\) take the formula of any covering
+ball, with ties broken in fixed order. Near any \(q\in B\), discard
+the balls missing \(q\) by shrinking the neighborhood. All remaining
+formulas agree with \(g_q\) on a common neighborhood by finiteness.
+\end{proof}
+
+\begin{lemma}[Thickening shortness]\label{lem:thick}
+Let \(D\) be convex and \(B\subset D\) compact. Suppose \(g\) is short
+on \(B\), locally short in \(D\) near each point of \(B\), and locally
+short in \(D\) near every point of each segment joining a tight pair
+of \(B\). Then some open \(U\supset B\) makes \(g\) short on \(D\cap U\).
+Here local shortness requires the inequality for all pairs in a
+relative neighborhood.
+\end{lemma}
+\begin{proof}
+Let \(O\) be the relatively open subset of \(D\) where \(g\) is locally
+short. In \(D\times D\), each pair in \(B\times B\) has a neighborhood
+throughout which the shortness inequality holds. For a strictly shortened
+pair use continuity. For a tight pair the whole segment lies in \(O\).
+By compactness of \([0,1]\) and continuity of segment interpolation,
+segments with both endpoints sufficiently close to the given endpoints
+still lie in \(O\). Subdivide each such segment into finitely many
+subsegments in short neighborhoods. The triangle inequality and additivity
+of lengths along the segment give the claim. Finally the resulting
+open neighborhood of \(B\times B\) contains the square of a relative
+neighborhood of \(B\), by compactness.
+\end{proof}
+
+When \(D\) is a compact polytope, any relative neighborhood of \(B\)
+contains a finite union \(A\) of compact polytopes containing \(B\) in
+its relative interior \emph{in \(D\)}. Intersect \(D\) with small closed
+boxes and use a finite interior subcover. If a map is locally a finite
+selection there, the boxes can be chosen inside those neighborhoods.
+This produces a finite selection on \(A\). We call such a retained set
+a \emph{collar}, without requiring a topological product.
+
+\begin{lemma}[Compression]\label{lem:compress}
+Let \(X\) be a compact metric space and \(h:X\to\NN^m\) locally short. Suppose that
+near each point all tight pairs satisfy a specified relation on \(X\).
+There is a short, finite piecewise rigid map \(P:\R^m\to\R^m\)
+taking \(h(X)\) into \(\NN^m\) and preserving each coordinate zero
+set on \(h(X)\), such that \(P\circ h\) is
+globally short and all its tight pairs satisfy the relation.
+If \(h(X)\) lies on the unit sphere with first coordinate positive,
+the postcomposition can be chosen homogeneous and piecewise orthogonal.
+In either case the postcomposition \(P\) satisfies
+\begin{equation}\label{eq:compression}
+             P(v+z)=P(v)+z
+\end{equation}
+near each range point lying in an initial coordinate block, with \(v\)
+in that block and \(z\) in the complementary final block, within the
+nonnegative orthant. In the spherical case the initial block contains
+the positive first coordinate.
+\end{lemma}
+\begin{proof}
+Take a Lebesgue number \(\delta>0\) for a cover by neighborhoods as in
+the hypothesis. It suffices to compress the image to diameter less than
+\(\delta\). Close pairs already satisfy the desired inequality, and
+equality after a short postcomposition implies equality before it.
+All more distant pairs become strictly shorter.
+
+For the ordinary case enclose the range in \([0,R]^m\) with \(R>0\). In each
+coordinate use \(u\mapsto 3R/4-|u-3R/4|\) on \([0,R]\), then repeat
+with the bound \(3R/4\). Finitely many iterations suffice. Each fold
+has just one zero on its interval and fixes a neighborhood of zero.
+Use the same formula on the whole line to define the ambient map.
+For \(m=0\) take the identity.
+
+For the spherical case, in each plane of coordinates \(0,i\), \(i>0\),
+fold the angle \(\theta\in[0,\pi/2]\) towards the first axis. First
+reflect angles above \(\pi/4\) in the line at \(\pi/4\). Once all
+angles are at most \(\alpha\le\pi/4\), reflect those above
+\(3\alpha/4\) in the line at that angle. Each step is a short fold by a
+hyperplane, and positive angles stay positive because the incoming angle
+is less than twice the reflecting angle. The first coordinate never
+decreases. Thus later operations preserve earlier upper bounds. After
+finitely many rounds all ratios \(x_i/x_0\) are arbitrarily small, which
+gives the diameter bound on the unit sphere.
+
+For \eqref{eq:compression}, a sufficiently small final block is
+untouched at every step. In the angular construction this follows
+because the first coordinate stays bounded away from zero locally
+and the list of reflecting angles is finite. The operations on the
+initial block then have exactly the same input with or without \(z\).
+\end{proof}
+
+We shall also use the identity
+\begin{equation}\label{eq:chord}
+ \norm{ru-sv}^2=(r-s)^2+rs\norm{u-v}^2
+ \qquad(\norm u=\norm v=1,\ r,s\ge0).
+\end{equation}
+For a norm-preserving homogeneous map, shortness on unit directions
+implies shortness on their rays. When \(rs>0\), tightness is equivalent
+to tightness on the unit directions.
+
+\section{Carriers and compatible normal data}\label{sec:normal}
+
+Let \(d_s=\dim s\), let \(V_s\) be the direction space of \(\aff s\),
+and let \(P_s\) denote orthogonal projection onto \(V_s^\perp\).
+The \emph{carrier} \(\car(x)\) of a point of \(\K\) is the unique face
+whose relative interior contains it. For \(s\subseteq t\), put
+\[
+ C_s(t)=\cone\{P_s(v-p):v\text{ a vertex of }t\text{ outside }s\},
+ \quad C_s=\bigcup_{t\supseteq s}C_s(t), \qquad p\in s .
+\]
+These definitions are independent of \(p\). We put \(C_s(s)=\{0\}\).
+Call each \(C_s(t)\) a sector and the union \(C_s\) the normal fan of
+the complex along \(s\).
+
+\begin{lemma}[Local charts]\label{lem:charts}
+The sector \(C_s(t)\) is simplicial, with span \(W_{st}=V_t\cap V_s^\perp\)
+of dimension \(d_t-d_s\). Two sectors meet in the sector of the common
+face. Each \(z\in C_s\) belongs to the relative interior of one sector,
+whose label is denoted by \(\car_s(z)\).
+Near \(p\in\rel s\) the decomposition \(x=q+z\), with \(q\) the affine
+projection onto \(\aff s\), identifies \(\K\) locally with
+\(\rel s\times C_s\), and \(\car(x)=\car_s(z)\).
+
+Likewise near \(w\in\rel C_s(t)\), \(t\supsetneq s\), the orthogonal
+decomposition in \(V_s^\perp\) identifies \(C_s\) locally with
+\(\rel C_s(t)\times C_t\), with the same upper face labels.
+\end{lemma}
+\begin{proof}
+Modulo \(V_s\) the new vertex directions of \(t\) are independent by
+affine independence in \(t\). Orthogonal projection realizes this
+quotient. Near \(p\) only cofaces of \(s\) occur, by finiteness.
+In each of them the barycentric coefficients for vertices of \(s\)
+stay positive, while the remaining coefficients are exactly the
+coefficients of the projected generators. This proves the local
+description. If a vector lies in two sectors, a sufficiently small
+positive multiple added to \(p\) belongs to both faces, hence to their
+intersection. This proves the intersection and carrier assertions.
+
+For the second description apply the same positive-coefficient argument
+to the simplicial cones. Projecting the remaining generators
+orthogonally off \(W_{st}\) inside \(V_s^\perp\) gives exactly the
+generators at \(t\), since \(P_tP_s=P_t\). Along any chain the product
+of projections similarly equals the final projection.
+\end{proof}
+
+For \(0\le a\le b\le n\), write \(B_{ab}\) for the coordinate subspace supported on indices
+\(a\le i<b\), and \(B_{ab}^{+}\) for its vectors strictly positive on
+those indices. In particular \(B_{aa}^{+}=\{0\}\).
+All output blocks live in the same \(\R^n\). This convention also
+covers maximal faces of different dimensions.
+
+\begin{definition}\label{def:normal}
+A compatible family consists of maps \(N_s:C_s\to\R^n\), one per face,
+with the following properties.
+\begin{enumerate}
+\item Each \(N_s\) is short, norm-preserving, positively homogeneous
+and a finite selection of isometries. When \(\car_s(z)=t\),
+\(N_s(z)\in B_{d_s d_t}^{+}\).
+\item Tight pairs in \(C_s\) have comparable carrier labels, where
+comparable means ordered by inclusion in either direction.
+\item For \(s\subsetneq t\), near every point of \(\rel C_s(t)\)
+the second chart of Lemma~\ref{lem:charts} satisfies
+\begin{equation}\label{eq:normal}
+             N_s(w+z)=N_s(w)+N_t(z),
+       \qquad w\in\rel C_s(t),\quad z\in C_t .
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+On the original complex we seek the analogous rule
+\begin{equation}\label{eq:affine}
+                 f(q+z)=f(q)+N_s(z)
+                  \qquad(q\in\rel s,\ z\in C_s)
+\end{equation}
+locally at each point of \(\rel s\). Each of
+\eqref{eq:normal} and \eqref{eq:affine} is a statement in the indicated
+relative neighborhood only.
+
+\begin{lemma}[Inheritance of products]\label{lem:inherit}
+Suppose the upper normal maps satisfy \eqref{eq:normal}. A local formula
+of the form \(g(q+z)=h(q)+N_s(z)\) also has the product formula of
+each higher carrier \(t\) encountered in that chart. The same holds
+when the tangential variable \(q\) belongs to a sector in a lower fan.
+\end{lemma}
+\begin{proof}
+At a point with carrier \(t\supsetneq s\) the normal variable is in
+\(\rel C_s(t)\). Split it as \(v+u\) locally, with
+\(v\in W_{st}\) and \(u\in C_t\). By \eqref{eq:normal},
+\[
+        g(q+v+u)=h(q)+N_s(v)+N_t(u)=g(q+v)+N_t(u).
+\]
+Shrink the chart so that both arguments are available. The first two
+variables give the orthogonal projection onto the higher face, or its
+sector span in the fan case. Repetition proves the assertion along any
+finite chain. In particular the same chosen \(N_t\) appears on every
+path to \(t\).
+\end{proof}
+
+In the applications of this lemma we also require the tangential
+values at carrier \(s\) to lie in \(B_{0,d_s}\), or in \(B_{a,d_s}\)
+for a fan based at dimension \(a\). The normal values are supported
+on indices at least \(d_s\). Thus the two output blocks are orthogonal,
+just as in the domain. If the tangential map is short,
+the product is short by the Pythagorean identity. Equality implies equality in the normal part,
+so that the carrier labels are comparable by Definition~\ref{def:normal}.
+A product of finite selections on these orthogonal blocks is again a
+finite selection. Indeed, points with the same pair of branch labels
+have equal input and output distances. Extend each such distance-preserving
+restriction to an ambient rigid motion as in Section~\ref{sec:ext}.
+
+
+\section{Filling the normal fans}\label{sec:fan}
+
+\begin{proposition}\label{prop:normals}
+Every finite complex as in Theorem~\ref{thm:main} admits a compatible
+family of normal maps.
+\end{proposition}
+
+\begin{proof}
+We construct \(N_s\) in descending order of \(d_s\). A maximal face,
+of any dimension, has only the zero sector and takes value zero.
+Fix \(s\) and assume the maps \(N_t\) for every strict coface have been
+chosen and are mutually compatible. We give the construction on \(C_s\)
+in detail. Write \(a=d_s\). For \(k\ge0\), set
+\[
+       D_k=\bigcup_{t\supseteq s,\ d_t-a\le k} C_s(t).
+\]
+On \(D_k\) we require the norm, homogeneity, shortness, finite selection,
+block and tight-pair conditions of Definition~\ref{def:normal}, and
+the product rule \eqref{eq:normal} relative to \(D_k\) at every nonzero
+point. The zero map starts the induction on \(D_0\). On \(D_1\) send
+each unit direction to the same coordinate vector \(e_a\), extending
+homogeneously. Equality between nonzero points forces the same direction.
+The product rule on a ray at this stage has only the zero transverse
+variable. If there are no rays we are done.
+
+\subsection{Extending the old formulas near the unit directions}
+
+Let \(k\ge2\), and let \(h\) be the map on \(D_{k-1}\).
+At a unit point \(p\in D_{k-1}\) with label \(u\), prescribe on \(D_k\)
+the local formula
+\begin{equation}\label{eq:fanlocal}
+                 g_p(w+z)=h(w)+N_u(z)
+\end{equation}
+in the chart at \(p\), where \(w\in\rel C_s(u)\).
+Here \(w\) still belongs to the old stage. This agrees with \(h\)
+on the old domain near \(p\). It is short, norm-preserving, has a
+finite selection, and has exactly the required positive block. For
+example if the new label is \(v\), the positive blocks are
+\([a,d_u)\) and \([d_u,d_v)\) in the coordinate index set.
+
+We check the hypothesis of Lemma~\ref{lem:germs}. Near an old unit
+point \(q\) sufficiently close to \(p\), let \(v\) be its label.
+Lemma~\ref{lem:inherit} gives the product rule with \(N_v\) for \(g_p\).
+On the projected tangential points in \(C_s(v)\) the values equal \(h\),
+because \(v\) is old. Thus the formula equals \(g_q\) near \(q\) on
+\(D_k\). This includes the case \(v=u\).
+Apply the lemma on the unit slice, which has compact old part. Extend
+its representative by positive homogeneity, setting the value at zero
+to zero. Denote the result by \(g\), defined on a conical neighborhood
+of the nonzero old directions and at zero. Since the chart projections
+are linear and both terms in \eqref{eq:fanlocal} are homogeneous,
+\(g\) agrees locally with \eqref{eq:fanlocal} at every nonzero old point.
+It agrees with \(h\) on all of \(D_{k-1}\). The finitely many local formulas give a finite selection in a neighborhood
+of the old unit slice, by compactness, and hence on its positive rays. Indeed on each such neighborhood equality of chord
+lengths within a label lifts by \eqref{eq:chord}.
+
+\subsection{A collar at positive radius}
+
+Fix a new \(k\)-sector \(Q=C_s(t)\). The set
+\(Q\cap D_{k-1}\) is the union of its proper faces, by the intersection
+property. Put
+\[
+             B=Q\cap D_{k-1}\cap\{x:\norm x=1\}.
+\]
+We need shortness of \(g\) for \emph{all} pairs in an angular neighborhood
+of \(B\). It already holds on \(B\). For a tight pair there, the old
+labels are comparable, so the joining segment is contained in one
+proper face of \(Q\). It avoids zero. In fact the independent
+generators of \(Q\) admit a linear functional taking value \(1\) on
+each, strictly positive on \(Q\setminus\{0\}\). Hence the whole segment
+lies where \eqref{eq:fanlocal} is locally short.
+Lemma~\ref{lem:thick}, applied in the convex set \(Q\), gives a relative
+neighborhood of \(B\) with shortness on all pairs. Restrict to unit
+directions and use \eqref{eq:chord}. We have obtained a relatively open
+set of unit directions \(U\supseteq B\) on whose positive rays and
+at zero the map is short. Shrink \(U\) if necessary so the local
+block, norm and selection properties above hold.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=.95\linewidth]{collars.pdf}
+\caption{The sets retained before extension. In (a) the shaded
+collar contains a neighborhood of the full boundary \(B\) in a simplex.
+In (b) the retained set consists of the two old truncated rays, including
+the origin, and the shaded patches around the two points of \(rB\).
+The dashed arc has radius \(r\). Homogeneity propagates agreement
+on the patches to nearby directions at every positive radius.}
+\label{fig:collar}
+\end{figure}
+
+Choose a compact truncation \(T\) of \(Q\), the convex hull of zero
+and one nonzero generator on each extreme ray. For sufficiently small
+\(r>0\), \(T\) contains a neighborhood in \(Q\) of the entire set
+\(rB\). Indeed \(T\) is obtained by imposing an upper bound on the
+sum of generator coefficients, a continuous linear functional on the
+span. Cover \(rB\) inside \(T\) by finitely many small closed polytope
+neighborhoods avoiding zero and with directions in \(U\), as in
+Section~\ref{sec:collar}. Write \(V\) for their union and set
+\begin{equation}\label{eq:pad}
+                 A=V\cup(T\cap D_{k-1}).
+\end{equation}
+Figure~\ref{fig:collar} illustrates why the two parts are useful.
+The truncated old faces make segments available for the zero-set
+criterion, while the patches force agreement on directions that
+enter the new sector. All nonzero points of \(A\) have directions
+in \(U\), so \(g|_A\) is short, including between the two parts.
+It is a finite selection and preserves norms.
+
+\subsection{Filling one sector and joining the stage}
+
+Identify the span of \(Q\) and the output block \(B_{a,a+k}\)
+isometrically with \(\R^k\), using the given coordinate order on the
+output. The restriction \(g|_A\) has values in that block. The finite
+selection property passes to these coordinates by extending each
+distance-preserving restriction between the two copies of \(\R^k\).
+We check \eqref{eq:cz} for every active coordinate \(i\in[a,a+k)\).
+If \(g_i(x)=0\), the block condition excludes \(x\in\rel Q\), so
+\(x\in T\cap D_{k-1}\). If \(x,y\) are two such zeros forming a tight
+pair, then \(h\) has comparable labels there. The larger label \(v\)
+has \(d_v\le i\). Hence \([x,y]\subset T\cap C_s(v)\), where \(g_i\)
+vanishes. This includes a possible endpoint at zero.
+
+Apply Corollary~\ref{cor:radial} in these \(k\) coordinates, restrict
+to \(Q\), and put back zeros outside the block. The extension agrees
+with \(h\) on the old faces because every old ray meets the truncation
+at a positive radius. It also agrees with \(g\) on a conical neighborhood
+of all nonzero old points in \(Q\), since \(A\) contains a relative
+neighborhood of \(rB\). Every active coordinate is strictly positive
+on \(\rel Q\). Otherwise a positive multiple of an interior point
+would be a zero in \(A\), contradicting the previous paragraph.
+
+Combine the extensions of all new \(k\)-sectors with \(h\). Distinct
+new sectors intersect only on the old stage. Near any old nonzero
+point, the finitely many incident sectors use the same representative
+\(g\), and the other closed sectors can be excluded. Thus the old product
+formulas hold on a full relative neighborhood in \(D_k\). New interior
+points have the trivial product rule at this stage. The resulting map
+is a finite selection and preserves norms, homogeneity and the required
+blocks.
+
+On the compact unit slice it is locally short with comparable labels for
+tight pairs. At old points this follows from the orthogonal product
+estimate, and inside a new sector both labels are the same.
+All unit outputs have coordinate \(a\) positive, since every nonzero
+point has label strictly above \(s\). Apply the angular part of
+Lemma~\ref{lem:compress} in the block starting at \(a\), then use
+\eqref{eq:chord}. The compression preserves the product rule.
+Indeed, near a nonzero point of label \(u\), the tangential block has
+first coordinate bounded below and the normal block has norm tending
+to zero. Equation~\eqref{eq:compression} therefore leaves that normal
+summand exactly \(N_u(z)\). At zero shortness holds by norm preservation
+and its label \(s\) is comparable to every other label.
+
+This completes the induction on \(k\). There are finitely many ranks,
+so we obtain \(N_s\) on the whole fan. The construction never replaces
+a previously chosen strict coface map. Descending through the faces of
+\(K\) now proves Proposition~\ref{prop:normals}.
+\end{proof}
+
+\section{The Euclidean skeleton and the ambient fold}\label{sec:finish}
+
+\begin{proposition}\label{prop:surface}
+With the compatible normal maps of Proposition~\ref{prop:normals},
+there is a short finite selection \(f:\K\to\NN^n\) satisfying the local
+product rule \eqref{eq:affine}. If \(\car(x)=s\), then
+\(f(x)\in B_{0,d_s}^{+}\). Tight pairs have comparable carriers.
+\end{proposition}
+\begin{proof}
+The empty complex requires no choices. For a nonempty complex induct
+on \(j\) over \(K_j\), imposing the stated conditions relative to the
+current skeleton. Send every vertex to zero. Distinct vertices become
+strictly closer. On each edge use distance to the nearer endpoint
+in coordinate \(0\), with the other coordinates zero. Near a vertex
+this is the prescribed product, since each incident unit edge direction
+maps under its normal map to \(e_0\). On the interior of each edge the
+map is short and all labels agree. At vertices use the product estimate.
+Apply ordinary compression as in Lemma~\ref{lem:compress} to obtain
+global shortness and comparability on the graph. It fixes small normal
+coordinates. Skip the edge step when there are no edges.
+
+Suppose \(j\ge2\) and \(h\) has been constructed on \(K_{j-1}\).
+Fix a \(j\)-simplex \(t\), and put \(D=t\) and \(B=\partial t\).
+At \(p\in B\) with carrier \(s\), prescribe the formula
+\[
+                  g_p(q+z)=h(q)+N_s(z)
+\]
+on \(D\) near \(p\), using Lemma~\ref{lem:charts}. It agrees with \(h\)
+on nearby old points. For any sufficiently near boundary point of
+carrier \(u\), Lemma~\ref{lem:inherit} gives its product with \(N_u\).
+The tangential value there is \(h\) because \(u\) is a proper face.
+Thus Lemma~\ref{lem:germs} supplies a single representative \(g\)
+agreeing with the prescribed products near all of \(B\). It is locally
+short there and is locally a finite selection. Its positive coordinate
+block at a nearby point of carrier \(u\) is precisely \([0,d_u)\).
+
+A tight pair on \(B\) has comparable carriers by the old induction
+hypothesis. Its segment belongs to the larger proper face, hence to
+\(B\). Apply Lemma~\ref{lem:thick} and take a finite polyhedral collar
+\(A\) inside the resulting neighborhood, small enough for the local
+block and branch properties to hold. The restriction \(g|_A\) is a
+short finite selection agreeing with \(h\) on \(B\).
+
+Identify \(\aff t\) isometrically with \(\R^j\) and use only the first
+\(j\) output coordinates. For \(i<j\), all zeros in \(A\) lie in
+\(B\). If a pair of these zeros is tight, the larger carrier has
+dimension at most \(i\), and its whole simplex lies in \(B\) with
+coordinate \(i\) zero. Thus \eqref{eq:cz} holds. Apply
+Theorem~\ref{thm:ext} and restrict to \(t\), restoring the inactive
+coordinates as zeros. The result on \(t\) has all \(j\) active
+coordinates positive throughout its relative interior. It retains
+the prescribed product near each boundary point since it agrees with
+\(g\) on the \emph{entire collar}.
+
+The new simplices agree on the old skeleton. At each old point all
+incident simplices satisfy the same formula with the same normal map,
+on a common relative neighborhood by finiteness. The product estimate
+gives local shortness and comparability of tight pairs. At an interior
+point of a new simplex both assertions follow from the extension on
+that simplex. The union is a finite selection. Apply ordinary
+compression to the compact skeleton \(K_j\). This can change the
+old tangential values. The induction requires the product rule with
+the fixed \(N_s\) and permits such changes. Equation~\eqref{eq:compression}
+preserves every prescribed normal summand and the coordinate zero
+patterns persist. This establishes the next stage.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+On \(\K\), Proposition~\ref{prop:surface} gives precisely the zero
+sets \(K_i\). A tight pair of zeros has comparable carriers, and the
+larger face is contained in \(K_i\). This verifies \eqref{eq:cz}
+simultaneously for every coordinate, including coordinates identically
+zero on \(\K\). Theorem~\ref{thm:ext} in the ambient dimension gives
+\eqref{eq:main}. Since the \(K_i\) are nested, the common zero set of
+the coordinates starting at \(i\) is \(K_i\) itself.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:sides}]
+Let \(F\) be the fold just constructed. Multiply its last coordinate
+on each complementary component by the assigned sign, leaving \(F\)
+unchanged on \(\K\). Denote the result by \(G\).
+If \([x,y]\) misses \(\K\), its endpoints are in the same component,
+so the same orthogonal map acts on both images. Otherwise take
+\(z\in[x,y]\cap\K\). Both sign choices fix \(F(z)\). Thus
+\[
+  \norm{G(x)-G(y)}
+  \le \norm{F(x)-F(z)}+\norm{F(z)-F(y)}
+  \le \norm{x-z}+\norm{z-y}=\norm{x-y}.
+\]
+In particular \(G\) is continuous. It selects from the branches of
+\(F\) and their reflections in \(E_{n-1}\). Lemma~\ref{lem:cells}
+gives a finite polyhedral cover, and the zero sets are unchanged.
+\end{proof}
+
+For example, two nested tetrahedral boundaries allow the region
+between them to have negative last coordinate while the innermost
+and outermost components have positive last coordinate. Connected
+components are the finest possible units of sign choice by continuity.
+
+
+\section{Formalization and scope}\label{sec:lean}
+
+The accompanying library uses Lean 4.8.0 and Mathlib v4.8.0. Its
+input type is Mathlib's geometric simplicial complex over
+\(\mathtt{EuclideanSpace}\ \R\ (\mathtt{Fin}\ n)\). Faces are nonempty
+finite sets of vertices, interpreted geometrically by their convex hulls.
+A face with \(k\) vertices has dimension \(k-1\). Finiteness and the
+vertex bound of Theorem~\ref{thm:main} are the only additional
+hypotheses on the input.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Mathematical step & Declaration in \code{WeakFold.Euclid}\\
+\midrule
+Theorem~\ref{thm:ext} & \code{exact\_extension\_iff}\\
+Corollary~\ref{cor:radial} & \code{radial\_extension}\\
+Lemmas~\ref{lem:germs} and \ref{lem:thick} & \code{glue\_germs}, \code{thick\_short\_path}\\
+Lemma~\ref{lem:inherit} & \code{inherit\_normal}, \code{inherit\_product}\\
+Truncation in \eqref{eq:pad} & \code{rim\_pad}, \code{sector\_fill}\\
+Proposition~\ref{prop:normals} & \code{build\_fan}, \code{normal\_system}\\
+Euclidean collars & \code{boundary\_padding}, \code{fill\_simplex}\\
+Proposition~\ref{prop:surface} and assembly & \code{build\_levels}, \code{surface\_exact}\\
+Theorem~\ref{thm:main} & \code{fold\_cut\_explicit}, \code{strong\_weak\_fold\_and\_cut}\\
+Corollary~\ref{cor:sides} & \code{signed\_fold}\\
+\bottomrule
+\end{tabular}
+\caption{Entry points for comparing the arguments with the formal proof.}
+\label{tab:lean}
+\end{table}
+
+The declaration \code{fold\_cut\_explicit} states the coordinate
+equivalences directly in terms of convex hulls. It quantifies over
+finite index types \(I,J\), affine functionals \(q_j\), subsets
+\(S_i\subseteq J\), and affine isometric equivalences \(R_i\).
+The closed sets
+\[
+           D_i=\{x:q_j(x)\le0\text{ for every }j\in S_i\}
+\]
+cover the ambient space, with \(F|_{D_i}=R_i|_{D_i}\). The declaration
+\code{strong\_weak\_fold\_and\_cut} additionally records the individual
+carrier and flag conclusions. The formal proof uses comparison cells
+as in Lemma~\ref{lem:cells}, propagating branch equality along segments.
+Angular compression uses slope bounds in place of angles. Table~\ref{tab:lean}
+lists the relevant formal results, some of which package several
+intermediate steps differently.
+
+In Theorem~\ref{thm:ext}, \code{Cells} packages a finite set of anchors
+whose subsets span convex pieces covering the domain, with distances
+preserved on each piece. The passage from finite selections on a finite
+union of polytopes to this hypothesis uses \code{pieces\_cells} and
+\code{cells\_glue}. The audit file \code{Review.lean} gives this passage
+and restates the conclusion using an explicit cover.
+
+The supplied audit prints the theorem types and their axiom dependencies.
+The main results depend only on propositional extensionality, quotient
+soundness and classical choice. A separate replay submits the project
+declarations to the Lean kernel in an environment loaded with the
+requisite Mathlib imports. This checks the formal proof terms relative
+to those dependencies. It does not check the exposition, historical
+attributions or the physical realizability of a folded state.
+
+The theorem takes the triangulation as part of its input. In applying it
+to a triangulated polyhedral set, the lower skeleta refer to that chosen
+triangulation, including any added diagonals. The existence proof gives
+no bound here on the number of pieces. Whether comparable control of
+the inverse images is possible with a realizable layer order or a
+noncrossing motion through \(\R^{n+1}\) is a separate question.
+For the distinction between metric folds and physical paper models,
+and the extra freedom of a doubled ambient dimension, see
+\cite[\S5]{py}.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{abel}
+Z. Abel, E. D. Demaine, M. L. Demaine, J.-i. Itoh, A. Lubiw, C. Nara
+and J. O'Rourke.
+\href{https://erikdemaine.org/papers/Flattening_SoCG2014/}{Continuously
+flattening polyhedra using straight skeletons}.
+\emph{Proceedings of the 30th Annual Symposium on Computational Geometry},
+396--405, 2014.
+
+\bibitem{countable}
+Z. Abel, E. D. Demaine, M. L. Demaine, J. S. Ku, J. Lynch, J.-i. Itoh
+and C. Nara.
+\href{https://erikdemaine.org/papers/FlatteningCountable_CGTA/}{Continuous
+flattening of all polyhedral manifolds using countably infinite creases}.
+\emph{Computational Geometry} \textbf{98} (2021), 101773.
+
+\bibitem{ak}
+A. V. Akopyan and A. S. Tarasov.
+\href{https://doi.org/10.1134/S000143460811014X}{A constructive proof
+of Kirszbraun's theorem}.
+\emph{Mathematical Notes} \textbf{84} (2008), 725--728.
+
+\bibitem{punch}
+Y. Asao, E. D. Demaine, M. L. Demaine, H. Hosaka, A. Kawamura,
+T. Tachi and K. Takahashi.
+\href{https://doi.org/10.2197/ipsjjip.25.590}{Folding and punching paper}.
+\emph{Journal of Information Processing} \textbf{25} (2017), 590--600.
+
+\bibitem{bern}
+M. Bern, E. Demaine, D. Eppstein and B. Hayes.
+\href{https://erikdemaine.org/papers/OSME2001b/}{A disk-packing
+algorithm for an origami magic trick}.
+In \emph{Origami$^3$}, A K Peters, 17--28, 2001.
+
+\bibitem{brehm}
+U. Brehm.
+\href{https://doi.org/10.1007/BF01917587}{Extensions of distance reducing
+mappings to piecewise congruent mappings on \(\R^m\)}.
+\emph{Journal of Geometry} \textbf{16} (1981), 187--193.
+
+\bibitem{survey}
+E. D. Demaine and J. O'Rourke.
+\href{https://erikdemaine.org/papers/FUCG_MSRI/}{A survey of folding and
+unfolding in computational geometry}.
+In J. E. Goodman, J. Pach and E. Welzl (eds.),
+\emph{Combinatorial and Computational Geometry}, MSRI Publications
+\textbf{52}, Cambridge University Press, 167--211, 2005.
+
+\bibitem{book}
+E. D. Demaine and J. O'Rourke.
+\href{https://www.gfalop.org/toc.html}{\emph{Geometric Folding Algorithms:
+Linkages, Origami, Polyhedra}}. Cambridge University Press, 2007.
+
+\bibitem{ls}
+J. Lawrence and J. E. Spingarn.
+\href{https://www.numdam.org/item/AIHPC_1989__S6__365_0/}{An intrinsic
+characterization of foldings of Euclidean space}.
+\emph{Ann. Inst. H. Poincar\'e C Anal. Non Lin\'eaire}
+\textbf{6}, suppl. (1989), 365--383.
+
+\bibitem{py}
+A. Petrunin and A. Yashinski.
+\href{https://anton-petrunin.github.io/papers/pdp-maps/pdp-minimum.pdf}{Piecewise
+distance preserving maps}. Lecture notes, Sections 1, 2 and 5.
+\end{thebibliography}
+\end{document}

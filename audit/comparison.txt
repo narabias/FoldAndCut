@@ -1,0 +1,2 @@
+Compared 904 public declarations from 74 original modules.
+All compared declaration types agree.

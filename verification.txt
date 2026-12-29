@@ -1,0 +1,106 @@
+Lean (version 4.8.0, x86_64-w64-windows-gnu, commit df668f00e6c0, Release)
+Checking WeakFold/Extension/Invariant.lean   SHA256 8436a28da7f8bd3d8460dd2cc5e7e5a3ce0ad27b3b17d3c6b82e31b11e250781
+Checking WeakFold/Extension/Metric.lean   SHA256 35efb8a531bd03702284ca60584dec9a55929046ef8044c8974c52e75ae2a38e
+Checking WeakFold/Extension/Construction.lean   SHA256 868498bafbedfe5ce183ce6e6d621addfae78c2a23377a7f1e186e69fdfd7bf9
+Checking WeakFold/Extension/Cells.lean   SHA256 62467d5913dc30a276ca2659b01e493e4258f1df1eacb86c0fafb2f85e5709fe
+Checking WeakFold/Statement.lean   SHA256 7ddfe33ef72a7a337273420050fac5906b7bc766b5198ad9d802284a57cb498b
+Checking WeakFold/Extension/Criterion.lean   SHA256 64d2cb5b55e34f38e0fa3bc73a56e6e87509fc0dc63c1b343e4fbf7e4ffd6ec5
+Checking WeakFold/Extension/Radial.lean   SHA256 b01ce63f24900d56310eef10c5261d7a835429241b5f1b51246bab36362d25c6
+Checking WeakFold/Compression/Euclidean.lean   SHA256 b45353416e91c7f21d89316ae667eb26c158d622b742c19b23dafb9c127e2d1a
+Checking WeakFold/Examples/Graph.lean   SHA256 791184ea34d4d212f09064ba107d2216b4d2a97c59c7afaf3d0b3cd370fce518
+Checking WeakFold/Polyhedra/Refinement.lean   SHA256 5c70e8b94068b68eb3f665eeb099f1de7658a301a9a9a6e43f88d94f49faf7ed
+Checking WeakFold/Assembly/Local.lean   SHA256 5a4e1e1bec8be4906f1235dbdc430c7e84ab231fb5987dd01a5e3f094f67cd51
+Checking WeakFold/Geometry/Carriers.lean   SHA256 123b389caa902d6b91610d8f510657fe78b5f61e5d9a692974a35697adc45693
+Checking WeakFold/Geometry/Sectors.lean   SHA256 3694a39fd3e87e2b3ac4f43113de162cdc687e11650ade53073ede8736eeb60b
+Checking WeakFold/Geometry/Compatibility.lean   SHA256 9df06ac79d22c4d954c95d9a0c6d70a5f390d3951dfca987a969e8eb7e0f5d7d
+Checking WeakFold/Normal/Recursion.lean   SHA256 60f9e0be6d25651fc7465257aeda290bf28712f6537c7486fff59dee3d74b53e
+Checking WeakFold/Normal/Links.lean   SHA256 ea20bd1eb5baddacd6da8ebc163f52371ede63205e59a33c18769e422e9bfd4c
+Checking WeakFold/Assembly/Panels.lean   SHA256 27b89d78653af2e1e357254f645c3830691d4160f2da88b231e4c756f7a014d5
+Checking WeakFold/Assembly/Skeleton.lean   SHA256 5a74ff3ec950399ae16287831583321a27e1c31812b020f58a0eea00b17f644c
+Checking WeakFold/Assembly/Levels.lean   SHA256 432d26ef74792f22e1996c4e460fd891dc77de663304e636ca8cb1606d59b5d7
+Checking WeakFold/Geometry/Links.lean   SHA256 30e0c9cca18a32f985cec582a9b367eac62f4f7603356659c8711b097009d6a8
+Checking WeakFold/Geometry/Generators.lean   SHA256 3bb35390730e4085bd0d06c0ba960c73cb43e39bc995d1de0b428c6393b74c8b
+Checking WeakFold/Compression/Angular.lean   SHA256 1286ae6a4b12eff6c9112325e2dd9d66600ff392800336c1aae3b83804cf4b19
+Checking WeakFold/Compression/Link.lean   SHA256 a4381ed8eb19af616f895cb263398d4bbe42314c936840db4becf0ea39454591
+Checking WeakFold/Polyhedra/Rigidity.lean   SHA256 513fd9b04e93de07a56553ac5f0547dfe9e96e6c08b4dc582d2fffac0de1c68d
+Checking WeakFold/Collar/Thickening.lean   SHA256 28e42031258d6afdf7c08a1f7a7fb6bcd7aa5f97464a2d98745ae76cea0c3d94
+Checking WeakFold/Collar/Boundary.lean   SHA256 60526076d2905cbd9ea6eaa5d24c785e9760e23d615102e544bb52091ae25832
+Checking WeakFold/Collar/Padding.lean   SHA256 782318dc376501ce21c02a273b4603c5b2fabd2e733a46f4b050c2aec3d0a35e
+Checking WeakFold/Collar/Coordinates.lean   SHA256 8bd44bda214fcf7eba809fae471cfcb048dd20de41811b2818d09f6e30c7a36f
+Checking WeakFold/Collar/Face.lean   SHA256 43670f20edce449a9f5666e4c345122557fe42ecb8e7b14ba31a478db165a727
+Checking WeakFold/Fan/Local.lean   SHA256 4ae1a039f2b15fa5d793cb9d41b8fda43a2d05312e7b2405ae54a6f5f4ca3fa7
+Checking WeakFold/Fan/Truncation.lean   SHA256 17a7b6f137ccad1cf49728a4bc290c03d4f5a01adb2662ef5e03c574ac906563
+Checking WeakFold/Fan/Extension.lean   SHA256 e87889de847c01144e6b48c4bb5070c938d87c6e9f2c54887d2619dd223bacc2
+Checking WeakFold/Fan/Assembly.lean   SHA256 edcb957c8fb1a46e0b95dc307fe797663ef0fb45b60e5e017638c7c94bbd201b
+Checking WeakFold/Main.lean   SHA256 6754d489fc3642b8c1c9a3797f02ea3939efeedac915e8ffd0a7c2aee6ff405a
+Checking WeakFold/Signed.lean   SHA256 42ee1bf1a64c010fb9cca6b1bfdb87cb4726aeb68c749602d692c5492fa3dc95
+Checking WeakFold/Explicit.lean   SHA256 69e8cdb62ae4c3729e566e9a2e31b97d972a8d043dbfb81604e79fcd5e29e67c
+Checking WeakFold/Examples/Comparisons.lean   SHA256 b0c10681ea8ce77978d6d7841d288def2b32d457296723966c2c6c49bdfcb201
+Checking WeakFold.lean   SHA256 a49fd3337ec3537b6697377e72d848272e57e610365131afd530ea6bc4f579b6
+def WeakFold.Euclid.FullStatement : Prop :=
+∀ (m : ℕ) (K : WeakFold.Euclid.Complex m), K.faces.Finite → (∀ σ ∈ K.faces, σ.card ≤ m) → Conclusion K
+def WeakFold.Euclid.Conclusion : {n : ℕ} → WeakFold.Euclid.Complex n → Prop :=
+fun {n} K => ∃ f, PolyFold f ∧ Short f ∧ Nonneg f ∧ ∀ j < n, ∀ (x : E n), WeakFold.Euclid.Flag j (f x) ↔ Skel K j x
+def WeakFold.Euclid.PolyFold : {n : ℕ} → (E n → E n) → Prop :=
+fun {n} f =>
+  Continuous f ∧
+    ∃ D,
+      ∃ (_ : Finite D),
+        ∃ q,
+          (∀ (i : D), Aff (q i)) ∧
+            ∀ (x : E n), ∃ L, WholeIso L ∧ ∀ (y : E n), (∀ (i : D), q i x ≤ 0 → q i y ≤ 0) → f y = L y
+WeakFold.Euclid.fold_cut_explicit {m : ℕ} (K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin m)))
+  (fin : K.faces.Finite) (bound : ∀ u ∈ K.faces, u.card ≤ m) :
+  ∃ f,
+    Continuous f ∧
+      (∀ (x y : EuclideanSpace ℝ (Fin m)), dist (f x) (f y) ≤ dist x y) ∧
+        (∀ (x : EuclideanSpace ℝ (Fin m)) (i : Fin m), 0 ≤ f x i) ∧
+          (∀ (i : Fin m) (x : EuclideanSpace ℝ (Fin m)),
+              f x i = 0 ↔ ∃ t ∈ K.faces, t.card ≤ ↑i + 1 ∧ x ∈ (convexHull ℝ) ↑t) ∧
+            ∃ I J,
+              ∃ (_ : Finite I) (_ : Finite J),
+                ∃ q C R,
+                  (∀ (x : EuclideanSpace ℝ (Fin m)), ∃ i, ∀ j ∈ C i, (q j) x ≤ 0) ∧
+                    ∀ (i : I) (x : EuclideanSpace ℝ (Fin m)), (∀ j ∈ C i, (q j) x ≤ 0) → f x = (R i) x
+WeakFold.Euclid.strong_weak_fold_and_cut {n : ℕ} {K : WeakFold.Euclid.Complex n} (fin : K.faces.Finite)
+  (bound : ∀ u ∈ K.faces, u.card ≤ n) :
+  ∃ f,
+    PolyFold f ∧
+      Short f ∧
+        Nonneg f ∧
+          ExactZeros K f ∧
+            (∀ j < n, ∀ (x : E n), WeakFold.Euclid.Flag j (f x) ↔ Skel K j x) ∧
+              (∀ x ∉ Geometry.SimplicialComplex.space K, ∀ (i : Fin n), 0 < f x i) ∧
+                ∀ (t : Finset (E n)) (x : E n), Carries K t x → ∀ (i : Fin n), 0 < f x i ↔ ↑i + 1 < t.card
+WeakFold.Euclid.signed_fold {n : ℕ} {K : WeakFold.Euclid.Complex n} (fin : K.faces.Finite)
+  (bound : ∀ u ∈ K.faces, u.card ≤ n) (i : Fin n) (last : ↑i + 1 = n) (side : Set (E n) → Bool) :
+  ∃ F,
+    PolyFold F ∧
+      Short F ∧
+        ExactZeros K F ∧
+          (∀ j < n, ∀ (x : E n), WeakFold.Euclid.Flag j (F x) ↔ Skel K j x) ∧
+            (∀ (j : Fin n), j ≠ i → ∀ (x : E n), 0 ≤ F x j) ∧
+              (∀ (x : E n), F x i = 0 ↔ x ∈ Geometry.SimplicialComplex.space K) ∧
+                ∀ x ∉ Geometry.SimplicialComplex.space K, if sideAt K side x = true then 0 < F x i else F x i < 0
+WeakFold.Euclid.exact_extension_iff {n : ℕ} {A : Set (E n)} {g : E n → E n} (cells : Cells A g) (short : ShortOn A g)
+  (pos : PosOn A g) :
+  (∃ f,
+      PolyFold f ∧ Short f ∧ Nonneg f ∧ (∀ x ∈ A, f x = g x) ∧ ∀ (i : Fin n) (x : E n), f x i = 0 ↔ x ∈ A ∧ g x i = 0) ↔
+    TightZeros A g
+'WeakFold.Euclid.exact_extension_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakFold.Euclid.selected_on_cell' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.boundary_padding' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.thick_short_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakFold.Euclid.fill_simplex' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.higher_faces' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.rim_pad' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.sector_fill' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.build_fan' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.fan_filling' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.normal_system' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.weak_fold_and_cut' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.via_fillings' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.strong_weak_fold_and_cut' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.fold_cut_explicit' depends on axioms: [propext, Quot.sound, Classical.choice]
+'WeakFold.Euclid.signed_fold' depends on axioms: [propext, Quot.sound, Classical.choice]
+Checked 38 modules from source.

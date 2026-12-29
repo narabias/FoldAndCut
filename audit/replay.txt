@@ -1,0 +1,9 @@
+Read 38 project modules. Replaying 925 declarations (590 theorem declarations, including generated ones).
+Excluded 38 compiler-generated runtime helpers.
+Rechecked WeakFold.Euclid.weak_fold_and_cut
+Rechecked WeakFold.Euclid.via_fillings
+Rechecked WeakFold.Euclid.strong_weak_fold_and_cut
+Rechecked WeakFold.Euclid.signed_fold
+Rechecked WeakFold.Euclid.exact_extension_iff
+Rechecked WeakFold.Euclid.fold_cut_explicit
+Kernel replay succeeded.

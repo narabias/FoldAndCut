@@ -1,0 +1,47 @@
+name: Verify Lean proof
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check archived source hashes
+        run: |
+          awk '/^Checking .*\.lean +SHA256 / {print $4 "  " $2}' verification.txt | tr -d '\r' > "$RUNNER_TEMP/proofs.sha256"
+          test "$(wc -l < "$RUNNER_TEMP/proofs.sha256")" -eq "$(wc -l < audit/modules.txt)"
+          sha256sum --check "$RUNNER_TEMP/proofs.sha256"
+      - name: Install Lean from lean-toolchain
+        run: |
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none --no-modify-path
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Fetch Mathlib cache
+        run: |
+          mapfile -t roots < <(git grep -h '^import Mathlib\.' -- 'WeakFold/*.lean' | cut -d' ' -f2 | sort -u)
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+      - name: Compile all proof modules
+        run: lake build
+      - name: Check public statements
+        run: lake env lean audit/Statements.lean
+      - name: Check the preimage and extension statements
+        run: |
+          lake env lean audit/Review.lean | tee "$RUNNER_TEMP/review.log"
+          ! grep -q 'sorryAx' "$RUNNER_TEMP/review.log"
+        shell: bash
+      - name: Replay declarations in the Lean kernel
+        run: lake env lean --run audit/Replay.lean

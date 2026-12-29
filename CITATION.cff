@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the version of the FoldAndCut software you used."
+title: "FoldAndCut — Lean 4 formalization of weak fold-and-cut in arbitrary dimensions"
+type: software
+authors:
+  - name: "narabias"
+    website: "https://github.com/narabias"
+repository-code: "https://github.com/narabias/FoldAndCut"
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - discrete geometry
+  - piecewise isometries
+  - simplicial complexes
+abstract: >-
+  A Lean 4 proof that a single weak fold realizes all original skeleta of
+  a finite geometric simplicial complex of positive codimension as exact
+  coordinate zero sets. The construction allows overlap. OpenAI Codex
+  contributed to the proof construction, formalization, manuscript and checks.
