@@ -9,7 +9,12 @@ authors:
 repository-code: "https://github.com/narabias/FoldAndCut"
 license: Apache-2.0
 keywords:
+  - fold-and-cut theorem
+  - higher-dimensional origami
+  - computational geometry
+  - formal verification
   - Lean 4
+  - Mathlib
   - discrete geometry
   - piecewise isometries
   - simplicial complexes

@@ -1,14 +1,32 @@
-# FoldAndCut
+# FoldAndCut · Weak fold-and-cut theorem in arbitrary dimensions
+
+**Does the fold-and-cut theorem extend to 3D, 4D and higher dimensions?** Yes, in the weak geometric model. This repository gives a [Lean 4 proof](WeakFold/Explicit.lean#L46-L59) for every finite dimension. Given a finite geometric simplicial complex of dimension less than the ambient dimension, a single hyperplane cut after folding recovers the entire complex exactly, with no extra points.
+
+**What “weak” means.** The fold is a continuous map that acts rigidly on each of finitely many polyhedral pieces. Pieces may overlap. The theorem specifies the final map and leaves physical layer ordering and collision-free folding motion unresolved.
+
+[中文说明](README.zh-CN.md) · 三维、四维和任意有限维的弱折剪问题已有 Lean 4 形式化证明，物理折叠过程仍需另行研究。
 
 [![Verify Lean proof](https://github.com/narabias/FoldAndCut/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/narabias/FoldAndCut/actions/workflows/verify.yml)
 [![Lean 4.8.0](https://img.shields.io/badge/Lean-4.8.0-355B85)](lean-toolchain)
 [![Code license](https://img.shields.io/badge/code-Apache--2.0-216A63)](LICENSE)
 
-[Manuscript (PDF)](paper/weak-fold-and-cut.pdf) · [Main theorem in Lean](WeakFold/Explicit.lean#L46) · [Proof guide](ProofGuide.md) · [中文说明](README.zh-CN.md)
+[Research draft (PDF)](paper/weak-fold-and-cut.pdf) · [Proof guide](ProofGuide.md) · [Kernel replay](audit/replay.txt) · [Verified release v1.0.0](https://github.com/narabias/FoldAndCut/releases/tag/v1.0.0)
 
-**One fold recovers every skeleton.** For the boundary of a tetrahedron, the three coordinate zero sets of the same map are the four vertices, the six closed edges taken together, and the whole boundary.
+## One fold, several possible cuts
 
-## Weak fold-and-cut in arbitrary dimensions
+Consider the boundary of a tetrahedron in 3D. Apply the same fold in each experiment, then choose one of three coordinate planes for the cut. The table shows which original points land on that plane.
+
+| Cutting plane in the folded space | Exact preimage in the original space |
+| --- | --- |
+| $y_0=0$ | The four vertices |
+| $y_1=0$ | All six edges, including their endpoints |
+| $y_2=0$ | The entire surface, including all four triangular faces |
+
+In 4D, the boundary of a 4-simplex has five tetrahedral facets. A single three-dimensional hyperplane recovers their union. Three other coordinate hyperplanes recover the vertices, the edges and the triangular faces, respectively.
+
+## The higher-dimensional fold-and-cut problem
+
+Demaine and O'Rourke [asked in Section 5 of their survey](https://erikdemaine.org/papers/FUCG_MSRI/paper.pdf#page=37) whether a fold could align faces of several dimensions at once. In the weak model, one map gives exact preimages for all the original skeleta simultaneously.
 
 For a finite geometric simplicial complex $K$ in $\mathbb R^n$ whose faces have at most $n$ vertices, one continuous piecewise isometry $F$ into the closed positive orthant satisfies
 
@@ -19,7 +37,7 @@ $$
 
 Here $K_i$ is the union of the original faces of dimension at most $i$. A finite family of closed polyhedra covers the entire ambient space. The map agrees with an affine isometric equivalence on each one and is globally nonexpansive. A signed variant prescribes a side independently on each component of the complement.
 
-**Scope.** Overlap is allowed. The result concerns a final map, with no layer ordering or continuous motion. The input includes the triangulation.
+In particular, the last coordinate vanishes precisely on the whole input. For a triangulated polyhedral surface, the lower skeleta depend on the supplied triangulation, including any added diagonals.
 
 ## Read the public interface
 
